@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peddy - Adopt Happiness</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS & DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.19/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-white"></body>
+    
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10  flex items-center justify-center">
+                        <img src="images/logo.webp" alt="">
+                    </div>
+                    <span class="text-2xl font-black text-gray-800">Peddy</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#" class="text-gray-700 font-bold hover:text-[#0E7A81] transition">Home</a>
+                    <a href="#" class="text-gray-700 font-bold hover:text-[#0E7A81] transition">Shop</a>
+                    <a href="#" class="text-gray-700 font-bold hover:text-[#0E7A81] transition">Contact</a>
+                </div>
+                
+                <!-- User Icon -->
+                <div class="flex items-center gap-4">
+                    <button class="hidden md:block w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+                        <i class="fas fa-user text-gray-600"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" class="md:hidden w-10 h-10 flex items-center justify-center">
+                        <i class="fas fa-bars text-2xl text-gray-700"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-2xl md:hidden z-50">
+            <div class="p-6">
+                <button id="closeMobileMenu" class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center">
+                    <i class="fas fa-times text-2xl text-gray-700"></i>
+                </button>
+                
+                <div class="mt-12 flex flex-col gap-6">
+                    <a href="#" class="text-gray-700 font-bold text-lg hover:text-[#0E7A81] transition">Home</a>
+                    <a href="#" class="text-gray-700 font-bold text-lg hover:text-[#0E7A81] transition">Shop</a>
+                    <a href="#" class="text-gray-700 font-bold text-lg hover:text-[#0E7A81] transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner Section -->
+    <section class="bg-gradient-to-br  py-12 lg:py-20">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-4xl mx-auto">
+                <p class="text-gray-400 font-bold mb-4 text-sm lg:text-base">
+                    Bringing Families Together ❤️
+                </p>
+                <h1 class="text-4xl lg:text-6xl font-black text-gray-800 mb-6 leading-tight">
+                    Your Path to Adoption<br>Starts Here
+                </h1>
+                <p class="text-gray-600 mb-8 max-w-2xl mx-auto text-sm lg:text-base">
+                    It's a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a.
+                </p>
+                <button id="viewMoreBtn" class="btn bg-[#0E7A81] hover:bg-[#0a5d63] text-white font-bold px-8 py-3 rounded-full border-none btn-hover">
+                    View More
+                </button>
+            </div>
+            
+            <!-- Banner Image -->
+            <div class="mt-12 flex justify-center">
+                <div class="relative max-w-lg ">
+                    <img src="images/pet.webp" 
+                         alt="Dog and Cat" >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Header Section of text -->
+    <section id="adoptSection" class="py-12 lg:py-20">
+        <div class="container mx-auto px-4 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-5xl font-black text-gray-800 mb-4">
+                    Adopt Your Best Friend
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm lg:text-base">
+                    It's a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a.
+                </p>
+            </div>
+
+            <!-- Categories -->
+            <div id="categoriesContainer" class="flex flex-wrap justify-center gap-4 mb-12">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Side  -->
+                <div class="lg:col-span-9">
+                    <!-- Sort Section -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                        <h3 class="text-xl lg:text-2xl font-black text-gray-800">Best Deal For you</h3>
+                        <button id="sortByPriceBtn" class="btn bg-[#0E7A81] hover:bg-[#0a5d63] text-white font-bold border-none btn-hover">
+                            Sort by Price
+                        </button>
+                    </div>
+
+                    <!-- Loading Spinner -->
+                    <div id="loadingSpinner" class="flex justify-center items-center py-20">
+                        <div class="spinner"></div>
+                    </div>
+
+                    <!-- Pet Cards Grid -->
+                    <div id="petsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                       
+                    </div>
+
+                    <!-- No Data Message -->
+                    <div id="noDataMessage" class="hidden text-center bg-gray-100 rounded-2xl py-20">
+                        <div class="max-w-lg mx-auto flex flex-col items-center gap-2">
+
+                            <img src="images/error.webp" alt="">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3">No Information Available</h3>
+                            <p class="text-gray-600">
+                                It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Liked Pets (25%) -->
+                <div class="lg:col-span-3">
+                    <h3 class="text-xl lg:text-2xl font-black text-gray-800 mb-6">Liked Pets</h3>
+                    <div id="likedPetsGrid" class="grid grid-cols-2 gap-4 ">
+                        <!-- Liked pets will appear here -->
+                    </div>
+                    <div id="likedPetsEmpty" class="text-center py-12 text-gray-400">
+                        <i class="fas fa-heart text-5xl mb-4 opacity-30"></i>
+                        <p class="text-sm">No liked pets yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Left Column -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10  flex items-center justify-center">
+                            <img src="images/logo.webp" alt="">
+                        </div>
+                        <span class="text-2xl font-black">Peddy</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Location: av. Washington 165, NY CA 54003
+                    </p>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Phone: +31 85 964 47 25
+                    </p>
+                    <p class="text-gray-400 text-sm mb-6">
+                        Email: info@peddy.com
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#0E7A81] transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#0E7A81] transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#0E7A81] transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#0E7A81] transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Middle Column  -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Useful Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-[#0E7A81] transition">Home</a></li>
+                        <li><a href="#" class="hover:text-[#0E7A81] transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-[#0E7A81] transition">Animals</a></li>
+                        <li><a href="#" class="hover:text-[#0E7A81] transition">Foundation</a></li>
+                        <li><a href="#" class="hover:text-[#0E7A81] transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Right Column  -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Drop a Message</h4>
+                    <form class="space-y-3">
+                        <input type="email" 
+                               placeholder="Enter your email" 
+                               class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-[#0E7A81] transition">
+                        <button type="submit" 
+                                class="w-full btn bg-[#0E7A81] hover:bg-[#0a5d63] text-white font-bold border-none btn-hover">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 Peddy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Details Modal -->
+    <div id="detailsModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[95vh] overflow-y-auto modal-content-animated">
+            <div id="modalContent">
+                <!-- Modal content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Countdown Modal -->
+    <div id="countdownModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-12 text-center modal-content-animated">
+            <div id="countdownNumber" class="countdown-number mb-4">3</div>
+            <p class="text-gray-600 text-lg">Processing adoption...</p>
+        </div>
+    </div>
+
+    <script src="script/peddy.js"></script>
+</body>
+</html>
