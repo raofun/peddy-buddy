@@ -1,35 +1,135 @@
-Peddy – Adopt Happiness
+# 🐾 Peddy - Adopt Happiness
 
-Short Description
+A beautiful, responsive pet adoption platform built with **Tailwind CSS**, **DaisyUI**, and **Vanilla JavaScript**. This web application allows users to browse, like, and adopt pets from various categories.
 
-Peddy is a comprehensive web-based pet adoption platform that connects loving families with their perfect pet companions. The platform features a beautiful, responsive interface built with Tailwind CSS and DaisyUI, allowing users to browse through various categories of adoptable pets including Dogs, Cats, Rabbits, and Birds. Users can view detailed information about each pet, sort by price, like their favorite pets, and initiate the adoption process with an interactive countdown experience. The platform integrates with a RESTful API to dynamically fetch and display pet information, ensuring real-time availability and accurate data presentation.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-Key Features:
-•	Dynamic Category Filtering: Browse pets by categories (Dogs, Cats, Rabbits, Birds) with real-time data fetching from the API. Each category displays a curated list of available pets with smooth loading animations and a minimum 2-second loading spinner for better user experience.
+## 📋 Table of Contents
 
-•	Interactive Pet Cards: Each pet is displayed in a beautifully designed card showing essential information including name, breed, birth date, gender, and price. Cards feature three action buttons - Like (to add to favorites), Adopt (to initiate adoption), and Details (to view complete information in a modal).
+- [Features](#-features)
+- [Live Demo](#-live-demo)
+- [Technologies Used](#-technologies-used)
+- [Key Functionalities](#-key-functionalities)
+- [Responsive Design](#-responsive-design)
 
-•	Smart Price Sorting: Sort pets by price in descending order with a single click. The sorting function works seamlessly with the current active category, allowing users to find the most premium or budget-friendly options within their preferred pet type.
+## ✨ Features
 
-•	Adoption Countdown Process: When users click the Adopt button, an engaging countdown modal (3, 2, 1) creates anticipation and confirms the adoption decision. After the countdown completes, the button changes to 'Adopted' and becomes disabled, preventing duplicate adoptions while maintaining a clear visual state.
+### Core Features
+- 🏠 **Responsive Navbar** - Fully responsive navigation with mobile hamburger menu
+- 🎯 **Hero Banner** - Eye-catching banner with smooth scroll functionality
+- 🐕 **Dynamic Categories** - Four pet categories (Dogs, Cats, Rabbits, Birds) fetched from API
+- 🎴 **Pet Cards** - Beautiful pet cards with detailed information
+- ❤️ **Like System** - Like your favorite pets and view them in a dedicated section
+- 🏆 **Adoption System** - Adopt pets with a countdown animation (3, 2, 1)
+- 📊 **Sort by Price** - Sort pets by price in descending order
+- 🔍 **Pet Details Modal** - View complete pet information in a modal
+- 🎨 **Beautiful UI/UX** - Modern, clean design with smooth animations
 
-•	Liked Pets Gallery: Users can like their favorite pets and see them displayed in a dedicated 2-column grid on the right side of the interface. This feature allows users to create a personal shortlist of pets they're interested in, making it easier to compare and make final adoption decisions.
+### Challenge Features Implemented
+1. ⏳ **Loading Spinner** - Displays for minimum 2 seconds when fetching data
+2. 💰 **Sort by Price** - Sort pets by price in descending order
+3. ⏱️ **Adoption Countdown** - 3-2-1 countdown animation before adoption
+4. 🛡️ **Null Handling** - Gracefully handles missing/null values from API
 
-ES6 Features Used:
+## 🚀 Live Demo
 
-•	Arrow Functions: Used extensively throughout the application for event handlers, array methods (forEach, map, find, sort), and callbacks. Arrow functions provide concise syntax and lexical 'this' binding, making the code more readable and maintainable.
+[View Live Demo](#) _(https://peddy-buddy.netlify.app/)_
 
-•	Async/Await: Implemented for all API calls to handle asynchronous operations cleanly. Functions like loadCategories(), loadAllPets(), and selectCategory() use async/await to fetch data from the API, providing better error handling and more readable asynchronous code.
 
-•	Template Literals: Used for dynamic HTML generation and string interpolation. Template literals allow embedding expressions directly in strings (e.g., `${pet.pet_name}`, `${API_BASE}/pets`) and creating multi-line HTML templates for pet cards and modals.
 
-•	Destructuring Assignment: Used to extract values from objects and arrays. For example, when processing API responses, destructuring helps extract specific properties efficiently (e.g., const { pets } = data, const { category, category_icon } = category).
+## 🛠️ Technologies Used
 
-•	Const and Let: Block-scoped variable declarations using 'const' for constants (API_BASE, DOM elements) and 'let' for variables that need reassignment (like counters in loops). This provides better variable scoping and prevents accidental reassignments.
+- **HTML5** - Markup language
+- **CSS3** - Styling with custom animations
+- **JavaScript (ES6+)** - Vanilla JavaScript for functionality
+- **Tailwind CSS** - Utility-first CSS framework
+- **DaisyUI** - Tailwind CSS component library
+- **Font Awesome** - Icons
+- **Google Fonts** - Lato font family
 
-•	Spread Operator: Used for array manipulation, particularly in the sort function ([...allPets].sort()) to create a shallow copy of the pets array before sorting, ensuring the original array remains unchanged.
 
-•	Set Data Structure: Utilized ES6 Set to track adopted pets (adoptedPets = new Set()), providing O(1) lookup time and automatic deduplication, ensuring each pet can only be adopted once.
+## 🎯 Key Functionalities
 
-Live Link:
---- https://peddy-buddy.netlify.app/
+### 1. Category Filtering
+- Click on any category to filter pets
+- "All Pets" shows all available pets
+- Active category is highlighted with teal background
+- Loading spinner appears during data fetch
+
+### 2. Like System
+- Click the thumbs-up icon to like a pet
+- Liked pets appear in the right sidebar
+- 2-column grid layout
+- Prevents duplicate likes
+
+### 3. Adoption Process
+- Click "Adopt" button on any pet card
+- Countdown modal appears (3, 2, 1)
+- After countdown, button changes to "Adopted"
+- Adopted pets cannot be adopted again
+
+### 4. Pet Details Modal
+- Click "Details" button to view full pet information
+- Shows all pet data including:
+  - Full-size image
+  - Name, breed, gender
+  - Birth date
+  - Vaccination status
+  - Price
+  - Detailed description
+- Click outside modal or "Cancel" button to close
+
+### 5. Sort by Price
+- Click "Sort by Price" button
+- Pets are sorted in descending order (highest to lowest)
+- Brief loading animation for better UX
+- Works on currently displayed category
+
+### 6. Null/Undefined Handling
+- Missing breed → "Not specified"
+- Missing birth date → "Unknown"
+- Missing gender → "Not specified"
+- Missing price → "Not specified"
+- Missing image → Placeholder image
+- Missing details → Default message
+
+## 📱 Responsive Design
+
+The platform is fully responsive across all devices:
+
+### Breakpoints (Tailwind CSS)
+- **Mobile**: < 640px
+- **Tablet**: 640px - 1024px
+- **Desktop**: > 1024px
+
+### Responsive Features
+- ✅ Collapsible mobile navigation menu
+- ✅ Flexible grid layouts (1/2/3 columns based on screen size)
+- ✅ Touch-friendly buttons and interactions
+- ✅ Optimized font sizes and spacing
+- ✅ Responsive modal dialogs
+- ✅ Adaptive images
+
+## 📝 Code Features
+
+### Clean Code Practices
+- ✅ Semantic HTML5
+- ✅ Modern ES6+ JavaScript
+- ✅ Async/await for API calls
+- ✅ Error handling with try-catch
+- ✅ Modular function structure
+- ✅ Commented code for clarity
+- ✅ Consistent naming conventions
+
+
+## 📊 Project Stats
+
+![GitHub repo size](https://img.shields.io/github/repo-size/yourusername/peddy-pet-adoption)
+![GitHub stars](https://img.shields.io/github/stars/yourusername/peddy-pet-adoption?style=social)
+![GitHub forks](https://img.shields.io/github/forks/yourusername/peddy-pet-adoption?style=social)
+![GitHub issues](https://img.shields.io/github/issues/yourusername/peddy-pet-adoption)
+![GitHub pull requests](https://img.shields.io/github/issues-pr/yourusername/peddy-pet-adoption)
+![GitHub last commit](https://img.shields.io/github/last-commit/yourusername/peddy-pet-adoption)
